@@ -1258,6 +1258,28 @@
       }
     }
 
+
+    .map-guide-grid { align-items: start; }
+    .map-guide { min-width: 0; }
+    .map-guide > summary {
+      position: relative;
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: start;
+      gap: .75rem;
+      cursor: pointer;
+      list-style: none;
+    }
+    .map-guide > summary::-webkit-details-marker { display: none; }
+    .map-guide > summary::after { content: "+"; font-size: 1.25rem; line-height: 1; }
+    .map-guide[open] > summary::after { content: "−"; }
+    .map-guide > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; border-radius: 4px; }
+    .map-guide-number { color: var(--muted); font-size: .85rem; padding-top: .15rem; }
+    .map-guide-intro { display: block; color: var(--muted); font-size: .9rem; margin-top: .35rem; }
+    .map-guide-sources { list-style: none; padding: 0; margin: 1rem 0; }
+    .map-guide-sources li { padding: .75rem 0; border-top: 1px solid var(--line, #d8dee9); }
+    .map-guide-sources a, .map-guide-catalog { text-decoration: underline; text-underline-offset: .18em; font-weight: 700; }
+    .map-guide-sources p { margin-top: .25rem; font-size: .9rem; }
   </style>
 </head>
 
@@ -1463,6 +1485,57 @@ Status sugeridos:
             </div>
           </div>
         </aside>
+      </div>
+    </section>
+
+    <section class="section" id="mapas-na-pratica" aria-labelledby="mapas-na-pratica-titulo">
+      <div class="container">
+        <div class="section-head wide">
+          <p class="section-kicker">Por onde começar</p>
+          <h2 id="mapas-na-pratica-titulo">Que mapa você precisa fazer?</h2>
+          <p class="lead">Escolha seu objetivo para ver três fontes de partida e quando usar cada uma.</p>
+        </div>
+
+        <div class="grid-3 map-guide-grid">
+          <details class="card map-guide">
+            <summary>
+              <span class="map-guide-number" aria-hidden="true">01</span>
+              <span><strong>Caracterizar uma área de estudo</strong><span class="map-guide-intro">Limites e camadas de contexto para montar o primeiro mapa.</span></span>
+            </summary>
+            <ul class="map-guide-sources">
+              <li><a href="https://www.ibge.gov.br/geociencias/downloads-geociencias" target="_blank" rel="noopener noreferrer">IBGE · Geociências</a><p>Baixe malhas e bases cartográficas para delimitar e contextualizar o recorte.</p></li>
+              <li><a href="https://visualizador.idesisema.meioambiente.mg.gov.br/" target="_blank" rel="noopener noreferrer">IDE-Sisema · Minas Gerais</a><p>Cruze camadas ambientais de Minas Gerais, como unidades de conservação, com o seu recorte.</p></li>
+              <li><a href="https://bhmap.pbh.gov.br/" target="_blank" rel="noopener noreferrer">BHMap · Prefeitura de Belo Horizonte</a><p>Consulte camadas municipais para detalhar o recorte quando a área estiver em BH.</p></li>
+            </ul>
+            <a class="map-guide-catalog" href="https://geotatica.github.io/Plataforma_Dados/">Ver mais fontes no catálogo</a>
+          </details>
+
+          <details class="card map-guide">
+            <summary>
+              <span class="map-guide-number" aria-hidden="true">02</span>
+              <span><strong>Mapear mudanças no uso do solo</strong><span class="map-guide-intro">Mapas anuais e imagens para investigar o que mudou.</span></span>
+            </summary>
+            <ul class="map-guide-sources">
+              <li><a href="https://brasil.mapbiomas.org/" target="_blank" rel="noopener noreferrer">MapBiomas Brasil</a><p>Compare mapas anuais de cobertura e uso da terra da mesma coleção.</p></li>
+              <li><a href="https://www.dgi.inpe.br/catalogo/explore" target="_blank" rel="noopener noreferrer">Catálogo de Imagens do INPE</a><p>Busque imagens CBERS de datas diferentes para conferir visualmente as mudanças.</p></li>
+              <li><a href="https://terrabrasilis.dpi.inpe.br/" target="_blank" rel="noopener noreferrer">TerraBrasilis · INPE</a><p>Consulte o PRODES para investigar supressão de vegetação nativa. Não substitui um mapa de todas as transições de uso.</p></li>
+            </ul>
+            <a class="map-guide-catalog" href="https://geotatica.github.io/Plataforma_Dados/">Ver mais fontes no catálogo</a>
+          </details>
+
+          <details class="card map-guide">
+            <summary>
+              <span class="map-guide-number" aria-hidden="true">03</span>
+              <span><strong>Encontrar dados de hidrografia</strong><span class="map-guide-intro">Rede de drenagem, bacias e séries de monitoramento.</span></span>
+            </summary>
+            <ul class="map-guide-sources">
+              <li><a href="https://dadosabertos.ana.gov.br/" target="_blank" rel="noopener noreferrer">ANA · Dados Abertos</a><p>Procure a Base Hidrográfica Ottocodificada (BHO) para mapear trechos de drenagem e suas áreas contribuintes.</p></li>
+              <li><a href="https://www.snirh.gov.br/portal/snirh-1/acesso-tematico/divisao-hidrografica" target="_blank" rel="noopener noreferrer">SNIRH · Divisão hidrográfica</a><p>Identifique a região ou unidade de gestão hidrográfica em que a área se encontra.</p></li>
+              <li><a href="https://www.snirh.gov.br/hidroweb/" target="_blank" rel="noopener noreferrer">HidroWeb · ANA</a><p>Consulte séries históricas de chuva, nível e vazão nas estações de monitoramento.</p></li>
+            </ul>
+            <a class="map-guide-catalog" href="https://geotatica.github.io/Plataforma_Dados/">Ver mais fontes no catálogo</a>
+          </details>
+        </div>
       </div>
     </section>
 
